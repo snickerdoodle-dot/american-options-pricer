@@ -4,17 +4,13 @@ import matplotlib.pyplot as plt
 from config import S0, K, r, q, sigma, T, SEED
 from monte_carlo import price_european
 
-# Simulation parameters
 N_values = [1000, 2000, 5000, 10000, 20000,50000, 100000, 200000, 500000]
-
 reps = 20
 
-# Black-Scholes benchmarks for the original config
-BS_call = 10.450583572185565
+BS_call = 10.450583572185565 #initial benchmarks
 BS_put = 5.573526022256971
 
-# Antithetic variates pricing function
-def price_antithetic(option, n_paths, seed):
+def price_antithetic(option, n_paths, seed): #antithetic variates functions
     if n_paths < 4 or n_paths % 2 != 0:
         raise ValueError("Use an even number of paths of at least 4")
 
@@ -22,7 +18,6 @@ def price_antithetic(option, n_paths, seed):
     pairs = n_paths // 2
     z = rng.standard_normal(pairs)
 
-    # Simulating positively and negatively shocked stock prices
     drift = (r - q - 0.5 * sigma**2) * T
     shock = sigma * np.sqrt(T) * z
 
@@ -40,7 +35,6 @@ def price_antithetic(option, n_paths, seed):
     else:
         raise ValueError("Option must be call or put")
 
-    # Discounting and averaging paired payoffs
     paired_payoff = np.exp(-r * T) * ( payoff_plus + payoff_minus) / 2
 
     price = np.mean(paired_payoff)
