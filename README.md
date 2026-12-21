@@ -48,5 +48,5 @@ V_t = sup over stopping times tau of E^Q[e^{-r(tau - t)} g(S_tau) | F_t].
 - `src/pricer1.py`         pricer (entry point)
 - `results/`               figures and convergence data
 ### Run
-`python3 src/pricer1.py`
+`python3 pricer1.py`
 Give inputs in pricer1.py (to be developed further) based on the prompts: Press Enter at each prompt for default benchmarks, or enter your own S, K, T, sigma, r
