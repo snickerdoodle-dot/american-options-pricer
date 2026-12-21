@@ -15,7 +15,7 @@ Terminal: S_T = S0 exp[(r - q - sigma^2/2) T + sigma sqrt(T) Z], Z ~ N(0,1)
 Black-Scholes: d1 = [ln(S0/K) + (r - q + sigma^2/2) T] / (sigma sqrt(T)),
 d2 = d1 - sigma sqrt(T); C = S0 e^{-qT} N(d1) - K e^{-rT} N(d2)
 
-### No-arbitrage conditions (automated in tests/)
+### No-arbitrage conditions
 - American price >= intrinsic value; American >= European.
 - Put-call parity (European): C - P = S0 e^{-qT} - K e^{-rT}.
 - American inequality (no div, r >= 0): S0 - K <= C_A - P_A <= S0 - K e^{-rT}.
@@ -37,16 +37,16 @@ early-exercise premium = 0.5228
 V_t = sup over stopping times tau of E^Q[e^{-r(tau - t)} g(S_tau) | F_t].
 
 ### Contents
-src/config.py        all parameters + assumption notes
-src/black_scholes.py European closed form + parity
-src/monte_carlo.py   GBM assumption, SE, intervals
-src/convergence.py   Monte Carlo error vs. # of paths
-src/antivar.py       antithetic variates
-src/binomial_tree.py CRR tree, European + American
-src/tree_converg.py  binomial discretization error vs. number of steps
-src/greeks.py        analytical + finite-difference + MC Greeks
-results/          
-
+- `src/config.py`          all parameters + assumption notes
+- `src/black_scholes.py`   European closed form + parity
+- `src/monte_carlo.py`     GBM simulation, SE, intervals
+- `src/convergence.py`     Monte Carlo error vs. number of paths
+- `src/antivar.py`         antithetic variates
+- `src/binomial_tree.py`   CRR tree, European + American
+- `src/tree_converg.py`    binomial discretization error vs. steps
+- `src/greeks.py`          analytical + finite-difference + MC Greeks
+- `src/pricer1.py`         pricer (entry point)
+- `results/`               figures and convergence data
 ### Run
-python3 src/pricer1.py
+`python3 src/pricer1.py`
 Give inputs in pricer1.py (to be developed further) based on the prompts: Press Enter at each prompt for default benchmarks, or enter your own S, K, T, sigma, r
