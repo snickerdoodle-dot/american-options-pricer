@@ -14,16 +14,13 @@ def payoff(stock, option):
         raise ValueError("Option must be call or put")
 
 def price_tree(option, steps, american=False):
-
     dt = T / steps
     u = np.exp(sigma * np.sqrt(dt))
     d = 1 / u
 
     p = (np.exp((r - q) * dt) - d) / (u - d)
-
     discount = np.exp(-r * dt)
 
-    # No-arbitrage condition
     if not 0 < p < 1:
         raise ValueError("No-arbitrage condition violated")
 
@@ -47,12 +44,9 @@ def price_tree(option, steps, american=False):
             values = continuation
 
     return values[0]
-    
 
 if __name__ == "__main__":
-
     N = 200
-
     european_call = price_tree("call", N)
     european_put = price_tree("put", N)
 
