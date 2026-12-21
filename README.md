@@ -1,6 +1,6 @@
 ## American Options Pricing under Stochastic Volatility
 
-End Outputs: 
+Outputs: 
 - Comparing convergence rates to Black-Scholes values for Monte Carlo (antithetic variates) simulation and Cox–Ross–Rubinstein binomial tree model.
 - Integrated into an options pricer, using Greeks sensitivity
 - FURTHER: optimal exercise boundary, stochastic volatility (Heston?), LMSC, regression metrics
