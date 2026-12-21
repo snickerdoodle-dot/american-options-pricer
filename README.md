@@ -21,15 +21,18 @@ d2 = d1 - sigma sqrt(T); C = S0 e^{-qT} N(d1) - K e^{-rT} N(d2)
 - American inequality (no div, r >= 0): S0 - K <= C_A - P_A <= S0 - K e^{-rT}.
 - American call = European call (no dividends, r >= 0).
 
-## Results from Black-Scholes (closed-form model) 
+## Results from Black-Scholes (closed-form control for comparison) 
 | Method | European put | American put |
 |---|---|---|
-| Black-Scholes | 5.5735 | — |
-| Monte Carlo GBM | | — |
-| CRR Binomial tree (N=2000) | | |
-| LSMC tbd (GBM) | — | |
-| LSMC tbd (Heston, OLS) | — | |
-| LSMC tbd (Heston, boundary-weighted) | — | |
+| Black-Scholes | 5.5735 | – |
+| Monte Carlo GBM (10k paths) | 5.6478 (SE 0.0879) | – |
+| Antithetic Monte Carlo | 5.5346 | – |
+| CRR binomial tree (N=200) | 5.5635 | 6.0864 |
+| LSMC (GBM) | – | tbd |
+| LSMC (Heston, OLS) | – | tbd |
+| LSMC (Heston, boundary-weighted) | – | tbd |
+
+early-exercise premium = 0.5228
 
 V_t = sup over stopping times tau of E^Q[e^{-r(tau - t)} g(S_tau) | F_t].
 
@@ -42,8 +45,8 @@ src/antivar.py       antithetic variates
 src/binomial_tree.py CRR tree, European + American
 src/tree_converg.py  binomial discretization error vs. number of steps
 src/greeks.py        analytical + finite-difference + MC Greeks
-tests/               no-arbitrage + benchmark tests
-data/outputs/        figures
+results/          
 
 ## Run
-Give inputs in pricer1.py (to be developed further) based on the prompts. 
+python3 src/pricer1.py
+Give inputs in pricer1.py (to be developed further) based on the prompts: Press Enter at each prompt for default benchmarks, or enter your own S, K, T, sigma, r
