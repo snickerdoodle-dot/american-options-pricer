@@ -1,11 +1,11 @@
-# American Options Pricing under Stochastic Volatility
+## American Options Pricing under Stochastic Volatility
 
 End Outputs: 
 - Comparing convergence rates to Black-Scholes values for Monte Carlo (antithetic variates) simulation and Cox–Ross–Rubinstein binomial tree model.
 - Integrated into an options pricer, using Greeks sensitivity
 - FURTHER: optimal exercise boundary, stochastic volatility (Heston?), LMSC, regression metrics
 
-## Assumptions + Theory
+### Assumptions + Theory
 - Benchmarks: S0 = K = 100, r = 5%, sigma(vol) = 20%, T = 1, q = 0%, N = 10,000 (given in config.py, but can be changed with inputs in pricer1.py)
 - INITIALLY only synthetic parameters.
 - Assumed frictionless market w/ no transactions costs, no dividend yields, and initial random seed = 42 (later stress-tested)
@@ -15,13 +15,13 @@ Terminal: S_T = S0 exp[(r - q - sigma^2/2) T + sigma sqrt(T) Z], Z ~ N(0,1)
 Black-Scholes: d1 = [ln(S0/K) + (r - q + sigma^2/2) T] / (sigma sqrt(T)),
 d2 = d1 - sigma sqrt(T); C = S0 e^{-qT} N(d1) - K e^{-rT} N(d2)
 
-## No-arbitrage conditions (automated in tests/)
+### No-arbitrage conditions (automated in tests/)
 - American price >= intrinsic value; American >= European.
 - Put-call parity (European): C - P = S0 e^{-qT} - K e^{-rT}.
 - American inequality (no div, r >= 0): S0 - K <= C_A - P_A <= S0 - K e^{-rT}.
 - American call = European call (no dividends, r >= 0).
 
-## Results from Black-Scholes (closed-form control for comparison) 
+### Results from Black-Scholes (closed-form control for comparison) 
 | Method | European put | American put |
 |---|---|---|
 | Black-Scholes | 5.5735 | – |
@@ -36,7 +36,7 @@ early-exercise premium = 0.5228
 
 V_t = sup over stopping times tau of E^Q[e^{-r(tau - t)} g(S_tau) | F_t].
 
-## Contents
+### Contents
 src/config.py        all parameters + assumption notes
 src/black_scholes.py European closed form + parity
 src/monte_carlo.py   GBM assumption, SE, intervals
@@ -47,6 +47,6 @@ src/tree_converg.py  binomial discretization error vs. number of steps
 src/greeks.py        analytical + finite-difference + MC Greeks
 results/          
 
-## Run
+### Run
 python3 src/pricer1.py
 Give inputs in pricer1.py (to be developed further) based on the prompts: Press Enter at each prompt for default benchmarks, or enter your own S, K, T, sigma, r
